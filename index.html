@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Arcade Suite — Snake, Ludo & Cross and Circle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="menu">
+  <div class="app-shell">
+    <!-- ==================== MAIN MENU & PRE-GAME SETUP ==================== -->
+    <main id="menu-view" class="menu-view" aria-label="Main Menu and Pre-Game Setup">
+      <header class="menu-header">
+        <div class="brand-group">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#brandGrad)" />
+              <path d="M11 14h8v4h-4v8h-4V14zm10 4h8v8h-4v-4h-4v-4z" fill="#fff" opacity="0.95" />
+              <circle cx="27" cy="14" r="3" fill="#fde047" />
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Classic Arcade Suite</h1>
+            <p class="brand-subtitle">Three timeless strategy &amp; skill games — zero dependencies, instant play</p>
+          </div>
+        </div>
+        <button id="menu-sound-btn" class="icon-pill-btn" type="button" aria-pressed="true" title="Toggle Sound Effects">
+          <span class="sound-icon" aria-hidden="true"></span>
+          <span class="sound-label">Sound: On</span>
+        </button>
+      </header>
+
+      <section class="menu-grid">
+        <!-- Game Selection Column -->
+        <div class="game-picker-section">
+          <div class="section-heading">
+            <span class="step-badge">1</span>
+            <h2>Select a Game</h2>
+          </div>
+
+          <div class="game-cards" role="radiogroup" aria-label="Choose a game">
+            <button type="button" class="game-card is-selected" data-game="snake" role="radio" aria-checked="true">
+              <div class="game-card-icon snake-accent" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="52" height="52">
+                  <rect x="6" y="6" width="52" height="52" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2" />
+                  <path d="M16 42h16v-10h10v-12h6" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="48" cy="20" r="4" fill="#a7f3d0" />
+                  <circle cx="20" cy="22" r="4.5" fill="#f43f5e" />
+                </svg>
+              </div>
+              <div class="game-card-body">
+                <div class="game-card-title-row">
+                  <h3>Snake</h3>
+                  <span class="tag tag-emerald">Arcade</span>
+                </div>
+                <p>Navigate the grid, eat targets, grow longer, and survive wrap-around or solid obstacle arenas.</p>
+              </div>
+            </button>
+
+            <button type="button" class="game-card" data-game="ludo" role="radio" aria-checked="false">
+              <div class="game-card-icon ludo-accent" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="52" height="52">
+                  <rect x="6" y="6" width="52" height="52" rx="14" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2" />
+                  <rect x="13" y="13" width="16" height="16" rx="4" fill="#ef4444" />
+                  <rect x="35" y="13" width="16" height="16" rx="4" fill="#22c55e" />
+                  <rect x="13" y="35" width="16" height="16" rx="4" fill="#3b82f6" />
+                  <rect x="35" y="35" width="16" height="16" rx="4" fill="#eab308" />
+                  <polygon points="32,25 39,32 32,39 25,32" fill="#fff" />
+                </svg>
+              </div>
+              <div class="game-card-body">
+                <div class="game-card-title-row">
+                  <h3>Ludo</h3>
+                  <span class="tag tag-gold">Strategy</span>
+                </div>
+                <p>Roll the dice, capture rivals on open squares, use safe stars, and race all 4 tokens home.</p>
+              </div>
+            </button>
+
+            <button type="button" class="game-card" data-game="tictactoe" role="radio" aria-checked="false">
+              <div class="game-card-icon ttt-accent" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="52" height="52">
+                  <rect x="6" y="6" width="52" height="52" rx="14" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="2" />
+                  <path d="M26 14v36M38 14v36M14 26h36M14 38h36" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+                  <path d="M16 16l7 7M23 16l-7 7" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="44" cy="44" r="4.2" fill="none" stroke="#fb7185" stroke-width="3" />
+                </svg>
+              </div>
+              <div class="game-card-body">
+                <div class="game-card-title-row">
+                  <h3>Cross &amp; Circle</h3>
+                  <span class="tag tag-cyan">Logic</span>
+                </div>
+                <p>Classic 3×3 tactical duel against Easy, heuristic Medium, or unbeatable Minimax Hard AI.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pre-Game Setup Panel -->
+        <aside id="setup-panel" class="setup-panel" aria-label="Pre-Game Setup">
+          <div class="section-heading">
+            <span class="step-badge">2</span>
+            <h2>Configure Match</h2>
+          </div>
+
+          <div class="setup-card">
+            <div class="setup-selected-banner">
+              <span id="setup-game-badge" class="setup-game-pill">Snake</span>
+              <span id="setup-high-preview" class="setup-meta-note"></span>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div class="control-group">
+              <label class="control-label">Difficulty Level</label>
+              <div class="segmented-control" id="difficulty-group" role="radiogroup" aria-label="Difficulty Level">
+                <button type="button" class="seg-btn" data-difficulty="easy">Easy</button>
+                <button type="button" class="seg-btn is-active" data-difficulty="medium">Medium</button>
+                <button type="button" class="seg-btn" data-difficulty="hard">Hard</button>
+              </div>
+              <p id="difficulty-hint" class="helper-hint"></p>
+            </div>
+
+            <!-- Snake Starting Options -->
+            <div id="options-snake" class="game-options">
+              <div class="control-group">
+                <label class="control-label">Starting Position</label>
+                <div class="segmented-control" id="snake-start-group">
+                  <button type="button" class="seg-btn is-active" data-value="center">Center Start</button>
+                  <button type="button" class="seg-btn" data-value="random">Random Safe Start</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Initial Movement Direction</label>
+                <div class="segmented-control four-col" id="snake-dir-group">
+                  <button type="button" class="seg-btn" data-value="up">Up</button>
+                  <button type="button" class="seg-btn" data-value="down">Down</button>
+                  <button type="button" class="seg-btn" data-value="left">Left</button>
+                  <button type="button" class="seg-btn is-active" data-value="right">Right</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ludo Starting Options -->
+            <div id="options-ludo" class="game-options is-hidden">
+              <div class="control-group">
+                <label class="control-label">Your Color</label>
+                <div class="color-picker-row" id="ludo-color-group">
+                  <button type="button" class="color-chip is-active" data-value="red">
+                    <span class="swatch swatch-red"></span>Red
+                  </button>
+                  <button type="button" class="color-chip" data-value="green">
+                    <span class="swatch swatch-green"></span>Green
+                  </button>
+                  <button type="button" class="color-chip" data-value="yellow">
+                    <span class="swatch swatch-yellow"></span>Yellow
+                  </button>
+                  <button type="button" class="color-chip" data-value="blue">
+                    <span class="swatch swatch-blue"></span>Blue
+                  </button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Number of AI Opponents</label>
+                <div class="segmented-control" id="ludo-opponents-group">
+                  <button type="button" class="seg-btn" data-value="1">1 AI (2P)</button>
+                  <button type="button" class="seg-btn" data-value="2">2 AI (3P)</button>
+                  <button type="button" class="seg-btn is-active" data-value="3">3 AI (4P)</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Who Rolls First</label>
+                <div class="segmented-control" id="ludo-first-group">
+                  <button type="button" class="seg-btn is-active" data-value="player">Player</button>
+                  <button type="button" class="seg-btn" data-value="ai">AI</button>
+                  <button type="button" class="seg-btn" data-value="random">Random</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cross and Circle Starting Options -->
+            <div id="options-tictactoe" class="game-options is-hidden">
+              <div class="control-group">
+                <label class="control-label">Your Symbol</label>
+                <div class="segmented-control" id="ttt-symbol-group">
+                  <button type="button" class="seg-btn is-active" data-value="X">Play as X</button>
+                  <button type="button" class="seg-btn" data-value="O">Play as O</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">First Move</label>
+                <div class="segmented-control" id="ttt-first-group">
+                  <button type="button" class="seg-btn is-active" data-value="player">Player</button>
+                  <button type="button" class="seg-btn" data-value="ai">AI</button>
+                  <button type="button" class="seg-btn" data-value="random">Random</button>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-start-game" class="primary-cta-btn" type="button">
+              <span>Launch Game</span>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- ==================== ACTIVE GAME VIEW ==================== -->
+    <section id="game-view" class="game-view is-hidden" aria-label="Active Game Stage">
+      <!-- Persistent Top Navigation & Controls -->
+      <header class="game-topbar">
+        <div class="game-title-cluster">
+          <h2 id="active-game-title" class="active-game-title">Snake</h2>
+          <span id="active-difficulty-badge" class="difficulty-pill">Medium</span>
+        </div>
+
+        <nav class="persistent-controls" aria-label="Game Controls">
+          <button id="btn-restart" class="ctrl-btn ctrl-primary" type="button">Restart</button>
+          <button id="btn-change-settings" class="ctrl-btn" type="button">Change Settings</button>
+          <button id="btn-back-menu" class="ctrl-btn" type="button">Back to Main Menu</button>
+          <button id="game-sound-btn" class="ctrl-btn ctrl-icon" type="button" aria-pressed="true" title="Toggle Sound Effects">
+            <span class="sound-icon" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Turn & Status Banner -->
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text">Ready to play</span>
+      </div>
+
+      <!-- ===== STAGE 1: SNAKE ===== -->
+      <div id="stage-snake" class="game-stage is-hidden">
+        <div class="snake-layout">
+          <div class="snake-hud">
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <strong id="snake-score" class="hud-value">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Session High</span>
+              <strong id="snake-highscore" class="hud-value">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Rules</span>
+              <strong id="snake-rules-tag" class="hud-value hud-value-sm">Solid Walls</strong>
+            </div>
+            <button id="snake-pause-btn" class="ctrl-btn" type="button">Pause</button>
+          </div>
+
+          <div class="snake-canvas-wrap">
+            <canvas id="snake-canvas" width="520" height="520" aria-label="Snake game board"></canvas>
+            <div id="snake-pause-overlay" class="canvas-overlay is-hidden">
+              <div class="overlay-card">
+                <h3>Paused</h3>
+                <p>Press Space or click Resume to continue</p>
+                <button id="snake-resume-btn" class="primary-cta-btn compact" type="button">Resume</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="snake-controls-footer">
+            <div class="dpad" aria-label="On-screen directional controls">
+              <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">▲</button>
+              <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">◀</button>
+              <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">▼</button>
+              <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">▶</button>
+            </div>
+            <p class="controls-caption">Use Arrow Keys, WASD, or on-screen controls · Space to Pause</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STAGE 2: CROSS AND CIRCLE (TIC-TAC-TOE) ===== -->
+      <div id="stage-tictactoe" class="game-stage is-hidden">
+        <div class="ttt-layout">
+          <div class="ttt-scoreboard" aria-label="Scoreboard">
+            <div class="score-card player-card">
+              <span class="score-label">Player (<span id="ttt-player-sym">X</span>)</span>
+              <strong id="ttt-score-player" class="score-num">0</strong>
+            </div>
+            <div class="score-card draw-card">
+              <span class="score-label">Draws</span>
+              <strong id="ttt-score-draws" class="score-num">0</strong>
+            </div>
+            <div class="score-card ai-card">
+              <span class="score-label">AI (<span id="ttt-ai-sym">O</span>)</span>
+              <strong id="ttt-score-ai" class="score-num">0</strong>
+            </div>
+          </div>
+
+          <div class="ttt-board-shell">
+            <div id="ttt-board" class="ttt-board" role="grid" aria-label="Cross and Circle 3 by 3 board"></div>
+            <svg id="ttt-win-svg" class="ttt-win-svg" viewBox="0 0 300 300" aria-hidden="true">
+              <line id="ttt-win-line" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+          </div>
+
+          <p id="ttt-meta-caption" class="controls-caption">Click any open cell to place your mark</p>
+        </div>
+      </div>
+
+      <!-- ===== STAGE 3: LUDO ===== -->
+      <div id="stage-ludo" class="game-stage is-hidden">
+        <div class="ludo-layout">
+          <div class="ludo-board-frame">
+            <div id="ludo-board" class="ludo-board" aria-label="Ludo Board">
+              <!-- Static 15x15 cells & SVG center generated by ludo.js -->
+            </div>
+            <div id="ludo-tokens" class="ludo-tokens-layer" aria-label="Ludo Tokens"></div>
+          </div>
+
+          <aside class="ludo-sidebar">
+            <div id="ludo-players-list" class="ludo-players-list"></div>
+
+            <div class="ludo-dice-panel">
+              <div class="dice-stage">
+                <button id="ludo-roll-btn" class="dice-roll-btn" type="button" aria-label="Roll Dice">
+                  <div id="ludo-dice-cube" class="dice-face" data-value="6">
+                    <svg id="ludo-dice-svg" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true"></svg>
+                  </div>
+                </button>
+                <div class="dice-info">
+                  <span class="dice-readout-label">Dice Roll</span>
+                  <strong id="ludo-dice-value" class="dice-readout-val">—</strong>
+                  <span id="ludo-action-hint" class="dice-hint">Waiting for roll</span>
+                </div>
+              </div>
+              <button id="ludo-roll-cta" class="primary-cta-btn compact" type="button">Roll Dice (Space)</button>
+            </div>
+
+            <div class="ludo-log-panel">
+              <div class="log-header">
+                <span>Match Log</span>
+                <span class="log-legend">★ = Safe Square</span>
+              </div>
+              <ul id="ludo-log" class="ludo-log"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== GAME OVER / VICTORY MODAL ==================== -->
+  <div id="result-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div id="modal-icon" class="modal-icon" aria-hidden="true"></div>
+      <h2 id="modal-title" class="modal-title">Match Complete</h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+      <div id="modal-stats" class="modal-stats"></div>
+      <div class="modal-actions">
+        <button id="btn-play-again" class="primary-cta-btn" type="button">Play Again</button>
+        <button id="btn-switch-game" class="secondary-cta-btn" type="button">Switch Game</button>
+      </div>
+      <div class="modal-sub-actions">
+        <button id="btn-modal-settings" class="text-link-btn" type="button">Change Settings</button>
+        <button id="btn-modal-inspect" class="text-link-btn" type="button">Inspect Final Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/snake.js"></script>
+  <script defer src="js/tictactoe.js"></script>
+  <script defer src="js/ludo.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
